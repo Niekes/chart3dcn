@@ -41,7 +41,6 @@ export const llmsText = llms(markdownSource, {
   },
 })
 
-// The pages link from the root of the site.
 export function absolute(markdown: string, suffix = "") {
   return markdown.replace(/(\]\(|href=")\/docs([^)#"]*)/g, `$1${site}/docs$2${suffix}`)
 }
