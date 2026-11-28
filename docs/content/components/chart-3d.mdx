@@ -21,15 +21,15 @@ import Chart3DDemo from "@/docs/examples/chart-3d-demo"
 <Tabs items={["CLI", "npm", "Manual"]}>
   <Tab value="CLI">
     ```package-install
-    npx shadcn@latest add niekes/charts-3d/chart-3d
+    npx shadcn@latest add niekes/chart3dcn/chart-3d
     ```
   </Tab>
   <Tab value="npm">
     ```package-install
-    npm install @niekes/charts-3d
+    npm install chart3dcn
     ```
 
-    Import `ChartContainer3D` from `@niekes/charts-3d`, and add the package to the sources of Tailwind, see [Installation](/docs/installation#from-npm).
+    Import `ChartContainer3D` from `chart3dcn`, and add the package to the sources of Tailwind, see [Installation](/docs/installation#from-npm).
 
   </Tab>
   <Tab value="Manual">
@@ -61,7 +61,7 @@ The box, its labels, the tooltip, the legend and the gizmo stay SVG and HTML wit
 
 ## Shortcuts
 
-Press `?` on a chart, or the keyboard button in its corner, for the shortcuts that rotate, pan, zoom and reset it; Escape or a click outside closes the panel again. Each row names its action, then lists its keys and - past a thin rule - its pointer gestures, with the drag written out as "Drag". The platform modifier and a drag rotate - ⌘ on a Mac, Ctrl on Windows and Linux; a plain drag only inspects, with the default cursor - Alt (⌥ on a Mac) and a drag pans, the platform modifier with the wheel zooms to the cursor - a trackpad pinch arrives as Ctrl and the wheel, so it zooms on every platform - and a double click resets; the wheel alone scrolls the page. On a touch screen two fingers turn the chart and pinch it to the point between them, while one finger scrolls the page and inspects. A drag that turns nothing - without the modifier, or one finger sideways - shows a hint in the middle of the chart for a moment, over a light veil, the gesture that would have turned it, as the panel names it; the veil is `data-slot="chart-3d-hint"`, the box in it `data-slot="chart-3d-hint-box"`, and it shows nothing where `keymap` has that gesture off. The cursor names the gesture: a hand while the platform modifier is held, `grabbing` while the drag turns, the four arrows while Alt is held, `zoom-in` or `zoom-out` while the wheel zooms. See [ADR-0001](https://github.com/Niekes/charts-3d/blob/main/docs/adr/0001-navigation.md). `shortcuts={false}` hides the button. The chart announces its keys to screen readers through `aria-keyshortcuts`, and the keys in the panel carry `data-slot="kbd"`, as the Kbd of shadcn/ui does, so `className="[&_[data-slot=kbd]]:bg-background"` on the container restyles them. The button is `data-slot="chart-3d-shortcuts-trigger"`, the list `data-slot="chart-3d-shortcuts-panel"`, and the corner that holds both `data-slot="chart-3d-shortcuts"`.
+Press `?` on a chart, or the keyboard button in its corner, for the shortcuts that rotate, pan, zoom and reset it; Escape or a click outside closes the panel again. Each row names its action, then lists its keys and - past a thin rule - its pointer gestures, with the drag written out as "Drag". The platform modifier and a drag rotate - ⌘ on a Mac, Ctrl on Windows and Linux; a plain drag only inspects, with the default cursor - Alt (⌥ on a Mac) and a drag pans, the platform modifier with the wheel zooms to the cursor - a trackpad pinch arrives as Ctrl and the wheel, so it zooms on every platform - and a double click resets; the wheel alone scrolls the page. On a touch screen two fingers turn the chart and pinch it to the point between them, while one finger scrolls the page and inspects. A drag that turns nothing - without the modifier, or one finger sideways - shows a hint in the middle of the chart for a moment, over a light veil, the gesture that would have turned it, as the panel names it; the veil is `data-slot="chart-3d-hint"`, the box in it `data-slot="chart-3d-hint-box"`, and it shows nothing where `keymap` has that gesture off. The cursor names the gesture: a hand while the platform modifier is held, `grabbing` while the drag turns, the four arrows while Alt is held, `zoom-in` or `zoom-out` while the wheel zooms. See [ADR-0001](https://github.com/Niekes/chart3dcn/blob/main/docs/adr/0001-navigation.md). `shortcuts={false}` hides the button. The chart announces its keys to screen readers through `aria-keyshortcuts`, and the keys in the panel carry `data-slot="kbd"`, as the Kbd of shadcn/ui does, so `className="[&_[data-slot=kbd]]:bg-background"` on the container restyles them. The button is `data-slot="chart-3d-shortcuts-trigger"`, the list `data-slot="chart-3d-shortcuts-panel"`, and the corner that holds both `data-slot="chart-3d-shortcuts"`.
 
 ### Keymap
 
@@ -130,7 +130,7 @@ The gizmo is `data-slot="chart-3d-gizmo"`, drawn in `--muted-foreground` and hid
 
 ## Tooltip
 
-The tooltip of a mark follows the pointer, above and to its right. Where it would leave the chart it flips to the other side - on each axis alone, and only to a side with more room - and glides there; where the reader asks for reduced motion, it jumps. `placement` puts it in another corner of the pointer ([ADR-0005](https://github.com/Niekes/charts-3d/blob/main/docs/adr/0005-tooltip-follows-pointer.md)).
+The tooltip of a mark follows the pointer, above and to its right. Where it would leave the chart it flips to the other side - on each axis alone, and only to a side with more room - and glides there; where the reader asks for reduced motion, it jumps. `placement` puts it in another corner of the pointer ([ADR-0005](https://github.com/Niekes/chart3dcn/blob/main/docs/adr/0005-tooltip-follows-pointer.md)).
 
 ```tsx
 <ChartContainer3D config={chartConfig} placement="bottom-left">
@@ -145,7 +145,7 @@ The tooltip is `data-slot="chart-3d-tooltip"`, and its `data-placement` names th
 >
 ```
 
-What a mark says is built from the data behind it, its values as the ticks name them through `format`, until `tooltip` on the chart says otherwise: a function of what the mark would say - a title and its items, a label and a value each - and of the data behind the mark, in the words of the chart's props: the `entry` and series `key` of a bar, the `entry` of a point, the `key` and the spanned `entries` of a face of a ribbon, the `row`, `column` and `value` of a cell. It runs when the pointer lands on the mark, and `null` shows none ([ADR-0006](https://github.com/Niekes/charts-3d/blob/main/docs/adr/0006-tooltip-content.md)).
+What a mark says is built from the data behind it, its values as the ticks name them through `format`, until `tooltip` on the chart says otherwise: a function of what the mark would say - a title and its items, a label and a value each - and of the data behind the mark, in the words of the chart's props: the `entry` and series `key` of a bar, the `entry` of a point, the `key` and the spanned `entries` of a face of a ribbon, the `row`, `column` and `value` of a cell. It runs when the pointer lands on the mark, and `null` shows none ([ADR-0006](https://github.com/Niekes/chart3dcn/blob/main/docs/adr/0006-tooltip-content.md)).
 
 ```tsx
 <BarChart3D
@@ -176,7 +176,7 @@ The arrow keys glide the camera to its next view instead of jumping there. Where
 
 ## Transitions
 
-A chart glides into new data over the `animationDuration` of its container; 0 makes it jump, and so does a reader who asks for reduced motion. The glide happens in the numbers, before the projection - `useTween` eases them from the ones on screen - so the camera answers at once, mid-glide too. Every key moves as its own mark ([Enter](https://github.com/Niekes/charts-3d/blob/main/GLOSSARY.md) in the glossary):
+A chart glides into new data over the `animationDuration` of its container; 0 makes it jump, and so does a reader who asks for reduced motion. The glide happens in the numbers, before the projection - `useTween` eases them from the ones on screen - so the camera answers at once, mid-glide too. Every key moves as its own mark ([Enter](https://github.com/Niekes/chart3dcn/blob/main/GLOSSARY.md) in the glossary):
 
 - A key the data **brings** starts at its enter value: a new bar grows out of the floor, at its place, and fades in as it grows.
 - A key that **stays** glides from where it stands to its new number - also to a new place, when the data reorders.
@@ -206,7 +206,7 @@ The axes glide along (`useTweenAxes`): their ends ease instead of jumping from o
 
 ## Props
 
-A prop means the same in every chart that takes it, so the next chart reads like the last, and a new chart takes these names ([ADR-0012](https://github.com/Niekes/charts-3d/blob/main/docs/adr/0012-a-prop-name-means-one-thing.md)).
+A prop means the same in every chart that takes it, so the next chart reads like the last, and a new chart takes these names ([ADR-0012](https://github.com/Niekes/chart3dcn/blob/main/docs/adr/0012-a-prop-name-means-one-thing.md)).
 
 | Prop          | What it is                                                                                                                                                                                                         | Charts                                                  |
 | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------- |

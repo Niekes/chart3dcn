@@ -22,7 +22,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Links />
       </head>
       <body className="flex min-h-screen flex-col">
-        <RootProvider search={{ options: { type: "static", api: "/charts-3d/api/search" } }}>
+        <RootProvider search={{ options: { type: "static", api: "/api/search" } }}>
           {children}
         </RootProvider>
         <ScrollRestoration />

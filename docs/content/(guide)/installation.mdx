@@ -12,7 +12,7 @@ A project set up with shadcn/ui: React 19 and Tailwind CSS 4, with a `components
 Every chart is an item of the registry in the GitHub repository. Install one with the shadcn CLI:
 
 ```package-install
-npx shadcn@latest add niekes/charts-3d/bar-chart-3d
+npx shadcn@latest add niekes/chart3dcn/bar-chart-3d
 ```
 
 The CLI copies `chart-3d.tsx`, the shared core, and `bar-chart-3d.tsx` into your `components/ui` folder, and installs `d3-3d` and `d3-array`. The globe, the places, the routes and the choropleth chart also install `d3-geo`.
@@ -20,7 +20,7 @@ The CLI copies `chart-3d.tsx`, the shared core, and `bar-chart-3d.tsx` into your
 Pin a release with a tag:
 
 ```package-install
-npx shadcn@latest add niekes/charts-3d/bar-chart-3d#v<version>
+npx shadcn@latest add niekes/chart3dcn/bar-chart-3d#v<version>
 ```
 
 The tag pins `chart-3d` as well: every release tag points to a commit in which the charts depend on the core of the same release.
@@ -32,7 +32,7 @@ The registry is also served as JSON from this site. Add it to the `registries` o
 ```json title="components.json"
 {
   "registries": {
-    "@charts-3d": "https://niekes.github.io/charts-3d/r/{name}.json"
+    "@chart3dcn": "https://chart3dcn.niekes.com/r/{name}.json"
   }
 }
 ```
@@ -40,7 +40,7 @@ The registry is also served as JSON from this site. Add it to the `registries` o
 Then the items install by their short name:
 
 ```package-install
-npx shadcn@latest add @charts-3d/bar-chart-3d
+npx shadcn@latest add @chart3dcn/bar-chart-3d
 ```
 
 The namespace always serves the latest version. To pin a release, use the GitHub form above.
@@ -50,20 +50,20 @@ The namespace always serves the latest version. To pin a release, use the GitHub
 The same components ship as an npm package, for projects that would rather update with npm than own a copy:
 
 ```package-install
-npm install @niekes/charts-3d
+npm install chart3dcn
 ```
 
 The components style themselves with Tailwind classes, and Tailwind only generates the classes it finds. Add the package to its sources in your global CSS, with the path relative to that file:
 
 ```css title="app/globals.css"
 @import "tailwindcss";
-@source "../node_modules/@niekes/charts-3d/dist";
+@source "../node_modules/chart3dcn/dist";
 ```
 
 Then import the charts from the package:
 
 ```tsx
-import { BarChart3D, ChartContainer3D, type ChartConfig } from "@niekes/charts-3d"
+import { BarChart3D, ChartContainer3D, type ChartConfig } from "chart3dcn"
 ```
 
 A chart draws in the colors its config names - the examples name `--chart-1` to `--chart-5`, the tokens of a shadcn/ui theme - and the box, its labels and the tooltip read `--muted`, `--muted-foreground`, `--border`, `--background` and `--foreground`. A project without shadcn/ui defines them itself, see [Theming](/docs/theming).

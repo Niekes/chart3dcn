@@ -14,12 +14,12 @@ import { baseOptions } from "@/docs/lib/layout"
 
 export function meta() {
   return [
-    { title: "charts-3d" },
+    { title: "chart3d/cn" },
     { name: "description", content: "3D charts for shadcn/ui, built on d3-3d." },
   ]
 }
 
-const add = "shadcn@latest add niekes/charts-3d/bar-chart-3d"
+const add = "shadcn@latest add niekes/chart3dcn/bar-chart-3d"
 const commands = {
   npm: `npx ${add}`,
   pnpm: `pnpm dlx ${add}`,
@@ -66,7 +66,7 @@ export default function Home() {
             className="absolute inset-x-8 top-0 h-px bg-linear-to-r from-transparent via-fd-foreground/40 to-transparent"
           />
           <h1 className="mb-3 bg-linear-to-b from-fd-foreground to-fd-foreground/60 bg-clip-text text-4xl font-bold tracking-tight text-transparent sm:text-5xl">
-            charts-3d
+            chart3d/cn
           </h1>
           <p className="mb-8 text-fd-muted-foreground">3D charts for shadcn/ui, built on d3-3d.</p>
           <InstallBar />

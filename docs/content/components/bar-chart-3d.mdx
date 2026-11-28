@@ -25,7 +25,7 @@ Keys of the same name in `stack` stand on one another in one row along z, in
 the order of `keys` - those above 0 upward from the floor, those below 0
 downward from it - and the axis names the row by its stack. Here the browsers
 stack as Web and the apps as App, so the depth still sets the two side by
-side ([ADR-0016](https://github.com/Niekes/charts-3d/blob/main/docs/adr/0016-a-stack-is-a-row-along-z.md)).
+side ([ADR-0016](https://github.com/Niekes/chart3dcn/blob/main/docs/adr/0016-a-stack-is-a-row-along-z.md)).
 A bar says its own value on hover; the `tooltip` of the demo adds the total
 of its stack. A bar that comes grows where it stands in its stack and lifts
 the bars over it.
@@ -48,15 +48,15 @@ first, with a `map` over the entries.
 <Tabs items={["CLI", "npm", "Manual"]}>
   <Tab value="CLI">
     ```package-install
-    npx shadcn@latest add niekes/charts-3d/bar-chart-3d
+    npx shadcn@latest add niekes/chart3dcn/bar-chart-3d
     ```
   </Tab>
   <Tab value="npm">
     ```package-install
-    npm install @niekes/charts-3d
+    npm install chart3dcn
     ```
 
-    Import `BarChart3D` from `@niekes/charts-3d`, and add the package to the sources of Tailwind, see [Installation](/docs/installation#from-npm).
+    Import `BarChart3D` from `chart3dcn`, and add the package to the sources of Tailwind, see [Installation](/docs/installation#from-npm).
 
   </Tab>
   <Tab value="Manual">
@@ -98,7 +98,7 @@ and fades in while the row axis makes room, its line growing to the new
 tick, its label fading in; a removed one shrinks back into the floor and
 fades out, the mirror of its entering, while the rows around it glide to
 their new cells and the axis closes the gap (see Enter in the
-[glossary](https://github.com/Niekes/charts-3d/blob/main/GLOSSARY.md)).
+[glossary](https://github.com/Niekes/chart3dcn/blob/main/GLOSSARY.md)).
 
 <Tabs items={["Preview", "Code"]}>
   <Tab value="Preview">

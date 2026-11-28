@@ -1,8 +1,8 @@
-charts-3d
+chart3d/cn
 Copyright 2026, Stefan Nieke
 Licensed under the BSD 3-Clause License, see LICENSE.
 
-charts-3d includes code adapted from shadcn/ui (https://github.com/shadcn-ui/ui):
+chart3d/cn includes code adapted from shadcn/ui (https://github.com/shadcn-ui/ui):
 
 - the ChartConfig type and the ChartStyle component in
   registry/new-york/ui/chart-3d.tsx, which mirror the chart component of shadcn/ui
@@ -32,7 +32,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-charts-3d includes code adapted from React Bits (https://reactbits.dev),
+chart3d/cn includes code adapted from React Bits (https://reactbits.dev),
 the Scanner component in docs/components/scanner.tsx, which draws the
 animated background of the landing page of the docs. It stays in the docs,
 which are not part of the npm package: React Bits is licensed under the
@@ -65,7 +65,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-charts-3d includes the keyboard icon of Lucide (https://lucide.dev), the
+chart3d/cn includes the keyboard icon of Lucide (https://lucide.dev), the
 KeyboardIcon3D component in registry/new-york/ui/chart-3d.tsx, which is the
 button of the shortcut panel. The docs include its plane and its ship, the
 symbols in docs/examples/routes-chart-3d-demo.tsx.

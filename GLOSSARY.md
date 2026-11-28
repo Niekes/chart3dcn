@@ -1,4 +1,4 @@
-# charts-3d
+# chart3d/cn
 
 Shared language for the 3D chart registry: the box a chart draws its marks
 in, and the axes that read them. The terms here describe what the reader

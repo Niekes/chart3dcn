@@ -48,7 +48,7 @@ version tag by hand.
 
 ## The registry template
 
-`charts-3d` is a shadcn registry: its files are copied into other projects. Its
+`chart3d/cn` is a shadcn registry: its files are copied into other projects. Its
 template is not a convention - it is enforced by `npm run lint`, which runs in
 CI, in the Git pre-commit hook and in the agent hooks above.
 
@@ -168,7 +168,7 @@ The rules that `scripts/check-template.mjs` enforces:
 - a chart renders no SVG or HTML elements of its own: it draws through
   `Axes3D` and `Marks3D` - through `Marks3D` alone where it has no axes, as
   the globe (ADR-0007) - so every renderer can draw it;
-- a chart depends on `niekes/charts-3d/chart-3d` in the registry and leaves
+- a chart depends on `niekes/chart3dcn/chart-3d` in the registry and leaves
   the npm dependencies to the core, unless it alone needs one: then its item
   declares it, as the globe declares `d3-geo`, and it lands only where that
   chart installs. On `main` the dependency is unpinned; only the release
@@ -450,7 +450,7 @@ which removes every devDependency. Keep the entry.
 
 ### The npm package
 
-The same files ship as the npm package `@niekes/charts-3d`. `index.ts` is its
+The same files ship as the npm package `chart3dcn`. `index.ts` is its
 public API: one `export *` per registry file and nothing else, which the
 template check enforces, so the package cannot drift from the registry.
 `tests/package.test.tsx` checks that no name gets lost in the re-exports.
@@ -482,7 +482,7 @@ the client. The npm dependencies stay external.
 1. Create `registry/new-york/ui/<name>-chart-3d.tsx` following the template above,
    naming its props as the Props section of the `chart-3d` docs page does
    ([ADR-0012](docs/adr/0012-a-prop-name-means-one-thing.md)).
-2. Add its item to `registry.json`, with `niekes/charts-3d/chart-3d` as its
+2. Add its item to `registry.json`, with `niekes/chart3dcn/chart-3d` as its
    only registry dependency.
 3. Add `tests/<name>-chart-3d.test.tsx`, the five demos in `docs/examples/`
    (`<name>-chart-3d-demo.tsx`, `-update-demo`, `-enter-demo`,
@@ -501,7 +501,7 @@ at the end of the file and cover it with a test in `tests/chart-3d.test.tsx`.
 
 ### Issue tracker
 
-Issues live in GitHub Issues of Niekes/charts-3d, through the `gh` CLI. See `docs/agents/issue-tracker.md`.
+Issues live in GitHub Issues of Niekes/chart3dcn, through the `gh` CLI. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 

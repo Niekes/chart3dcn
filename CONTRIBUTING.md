@@ -1,18 +1,18 @@
-# Contributing to charts-3d
+# Contributing to chart3d/cn
 
-Thanks for taking the time to contribute. charts-3d is maintained by one person in
+Thanks for taking the time to contribute. chart3d/cn is maintained by one person in
 spare time, so every pull request that saves a day of debugging is worth a lot.
 
 ## Getting started
 
 ```bash
-git clone https://github.com/niekes/charts-3d.git
-cd charts-3d
+git clone https://github.com/niekes/chart3dcn.git
+cd chart3dcn
 npm install
 npm run docs:dev
 ```
 
-Node 22, 24 or newer is required. The docs run at `http://localhost:5173/charts-3d/`.
+Node 22, 24 or newer is required. The docs run at `http://localhost:5173/`.
 
 ## The checks that have to pass
 
@@ -58,7 +58,7 @@ chart, and the core knows nothing about the charts.
 ## Adding a chart
 
 1. Create `registry/new-york/ui/<name>-chart-3d.tsx` following the template in [AGENTS.md](./AGENTS.md).
-2. Add its item to `registry.json`, with `niekes/charts-3d/chart-3d` as its only registry dependency.
+2. Add its item to `registry.json`, with `niekes/chart3dcn/chart-3d` as its only registry dependency.
 3. Add `tests/<name>-chart-3d.test.tsx`, the five demos in `docs/examples/`
    (`<name>-chart-3d-demo.tsx`, `-update-demo`, `-enter-demo`, `-renderers-demo`, `-many-demo`) and
    `docs/content/components/<name>-chart-3d.mdx`.
@@ -88,7 +88,7 @@ chart, and the core knows nothing about the charts.
 
 ## Reporting bugs
 
-Open an issue with the [bug report template](https://github.com/niekes/charts-3d/issues/new/choose).
+Open an issue with the [bug report template](https://github.com/niekes/chart3dcn/issues/new/choose).
 A reproduction is worth more than a description: a StackBlitz, a minimal snippet
 or a failing test case is ideal. Bugs in the projection or the depth sorting
 itself belong to [d3-3d](https://github.com/niekes/d3-3d/issues).
@@ -103,9 +103,9 @@ npm run docs:build    # production build into build/client
 npm run docs:preview  # serve the production build
 ```
 
-GitHub Pages serves the site under `/charts-3d/`, so `docs:build` moves the
-prerendered pages from `build/client/charts-3d/` to the root of
-`build/client/`, next to the assets, and keeps the SPA fallback as `404.html`.
+GitHub Pages serves the site at the root of `chart3dcn.niekes.com`, the custom
+domain of the Pages settings, and `docs:build` keeps the SPA fallback as
+`404.html`.
 Pages are deployed to GitHub Pages from the tag of every release: the release
 workflow runs the docs workflow on it, so the docs show the API on npm, and the
 release commit pins their install commands to the release. The `github-pages`
@@ -116,7 +116,7 @@ version, and is re-run then.
 ## Releases
 
 Every version ships twice, from the same files: as the npm package
-`@niekes/charts-3d` and as the shadcn registry. A release is a pull request
+`chart3dcn` and as the shadcn registry. A release is a pull request
 that bumps the version in `package.json` and updates `CHANGELOG.md` - for
 example the `release/0.3.0` branch. Merging it into `main` starts it: when
 `package.json` changed, the [Release workflow](.github/workflows/release.yml)
@@ -128,11 +128,11 @@ does both:
   `npm stage approve <stage-id>`, and only then is it installable.
 - **The registry.** It tags `v<version>` and creates the GitHub release, with
   the version's section of `CHANGELOG.md` as its notes, and the items can be
-  pinned with `npx shadcn add niekes/charts-3d/<item>#v<version>`. The shadcn
+  pinned with `npx shadcn add niekes/chart3dcn/<item>#v<version>`. The shadcn
   CLI does not pass the tag on to the registry dependencies, so the tag does
   not sit on the `main` commit: the workflow makes a release commit beside
   `main` in which every chart depends on
-  `niekes/charts-3d/chart-3d#v<version>`, and tags that one. On `main` the
+  `niekes/chart3dcn/chart-3d#v<version>`, and tags that one. On `main` the
   dependencies stay unpinned.
 
 The workflow skips the publish when the version is already on npm, so
@@ -147,5 +147,5 @@ change to them is a breaking change.
 
 ## Support
 
-charts-3d is free and always will be. If it is useful to you and you want to help
+chart3d/cn is free and always will be. If it is useful to you and you want to help
 keep it maintained, [become a sponsor](https://github.com/sponsors/niekes).
