@@ -499,7 +499,7 @@ at the end of the file and cover it with a test in `tests/chart-3d.test.tsx`.
 
 ## Agent skills
 
-Skills are not vendored here. They live in the home repo (`~/Developer/home/skills`, linked globally as `~/.agents/skills` and `~/.claude/skills`). This repo's skills: `charts-3d-new-chart`, `charts-3d-evaluate-chart`.
+Project skills live in this repo under `.agents/skills/<name>/`, with `.claude/skills/<name>` symlinked to it, so every agent sees them. Global skills live in the home repo (`~/Developer/home/skills`, linked as `~/.agents/skills` and `~/.claude/skills`). A project skill never takes a global skill's name. This repo's skills: `new-chart`, `evaluate-chart`.
 
 ### Issue tracker
 
