@@ -19,7 +19,7 @@ export function meta() {
   ]
 }
 
-const add = "shadcn@latest add niekes/chart3dcn/bar-chart-3d"
+const add = "shadcn@latest add niekes/chart3dcn/bar-chart-3d#v1.2.0"
 const commands = {
   npm: `npx ${add}`,
   pnpm: `pnpm dlx ${add}`,
