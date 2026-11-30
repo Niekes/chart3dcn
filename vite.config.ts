@@ -17,8 +17,6 @@ const ignorePatterns = [
 ]
 
 export default defineConfig({
-  // GitHub Pages serves the project under its name, the router knows it as its basename.
-  base: "/charts-3d/",
   // The docs plugins stay out of the test run, which renders the registry on its own.
   plugins: process.env.VITEST
     ? []
@@ -71,7 +69,7 @@ export default defineConfig({
     options: { typeAware: true, typeCheck: true },
   },
 
-  // The npm package, `@niekes/charts-3d`, from the same files as the registry.
+  // The npm package, `chart3dcn`, from the same files as the registry.
   pack: {
     entry: ["index.ts"],
     format: ["esm"],

@@ -1,5 +1,5 @@
 {
-  "name": "@niekes/charts-3d",
+  "name": "chart3dcn",
   "version": "1.1.0",
   "description": "3D charts for shadcn/ui, built on d3-3d. A shadcn registry and an npm package from the same source.",
   "keywords": [
@@ -14,15 +14,15 @@
     "svg",
     "visualization"
   ],
-  "homepage": "https://niekes.github.io/charts-3d/",
+  "homepage": "https://chart3dcn.niekes.com/",
   "bugs": {
-    "url": "https://github.com/Niekes/charts-3d/issues"
+    "url": "https://github.com/Niekes/chart3dcn/issues"
   },
   "license": "BSD-3-Clause",
   "author": "Niekes (https://niekes.com)",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Niekes/charts-3d.git"
+    "url": "git+https://github.com/Niekes/chart3dcn.git"
   },
   "funding": {
     "type": "github",
@@ -58,7 +58,7 @@
     "coverage:badge": "node scripts/coverage-badge.mjs",
     "registry:build": "shadcn build",
     "docs:dev": "react-router dev",
-    "docs:build": "react-router build && mv build/client/index.html build/client/404.html && cp -R build/client/charts-3d/. build/client && rm -rf build/client/charts-3d",
+    "docs:build": "react-router build && mv build/client/__spa-fallback.html build/client/404.html",
     "docs:preview": "vp preview --outDir build/client",
     "lint:template": "node scripts/check-template.mjs",
     "lint:fallow": "fallow dead-code --ci --format ${FALLOW_FORMAT:-human} && fallow health --ci --coverage-gaps --min-score 98 --format ${FALLOW_FORMAT:-human} && fallow dupes --ci --format ${FALLOW_FORMAT:-human}",

@@ -31,7 +31,7 @@ body:
     attributes:
       label: Registry item and version
       description: The item you installed and the tag or commit, if you pinned one.
-      placeholder: niekes/charts-3d/bar-chart-3d#v0.1.0
+      placeholder: niekes/chart3dcn/bar-chart-3d#v0.1.0
     validations:
       required: true
 

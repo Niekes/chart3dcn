@@ -29,15 +29,15 @@ line chart of a spreadsheet - see the [area chart](/docs/components/area-chart-3
 <Tabs items={["CLI", "npm", "Manual"]}>
   <Tab value="CLI">
     ```package-install
-    npx shadcn@latest add niekes/charts-3d/line-chart-3d
+    npx shadcn@latest add niekes/chart3dcn/line-chart-3d
     ```
   </Tab>
   <Tab value="npm">
     ```package-install
-    npm install @niekes/charts-3d
+    npm install chart3dcn
     ```
 
-    Import `LineChart3D` from `@niekes/charts-3d`, and add the package to the sources of Tailwind, see [Installation](/docs/installation#from-npm).
+    Import `LineChart3D` from `chart3dcn`, and add the package to the sources of Tailwind, see [Installation](/docs/installation#from-npm).
 
   </Tab>
   <Tab value="Manual">
@@ -77,7 +77,7 @@ With an `id` field, a point follows its name through updates: a new one
 unfolds from the point before it on its line - from the one after it, at the
 start - as it fades in, a gone one folds back into it - the mirror of its
 entering - and one that moves glides (see Enter in the
-[glossary](https://github.com/Niekes/charts-3d/blob/main/GLOSSARY.md)). So a
+[glossary](https://github.com/Niekes/chart3dcn/blob/main/GLOSSARY.md)). So a
 line grows at its end as the data gains a point, and shrinks from its start
 as it loses one. Without an `id`, points are named by their position in
 `data`, which animates appending and removing at the end. A line that is all

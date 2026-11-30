@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Checks the charts-3d registry template.
+ * Checks the chart3d/cn registry template.
  *
  * The template is the shape of the registry, not just its behaviour:
  *
@@ -32,7 +32,7 @@ const ROOT = fileURLToPath(new URL("..", import.meta.url))
 const UI = "registry/new-york/ui"
 const CORE = "chart-3d"
 const CORE_IMPORT = `@/${UI}/${CORE}`
-const CORE_DEPENDENCY = `niekes/charts-3d/${CORE}`
+const CORE_DEPENDENCY = `niekes/chart3dcn/${CORE}`
 
 /** @type {string[]} */
 const violations = []

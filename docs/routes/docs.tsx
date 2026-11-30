@@ -39,7 +39,7 @@ function Content({ path, url }: { path: string; url: string }) {
 
   return (
     <DocsPage toc={toc}>
-      <title>{`${page.title} · charts-3d`}</title>
+      <title>{`${page.title} · chart3d/cn`}</title>
       <meta name="description" content={page.description} />
       <DocsTitle>{page.title}</DocsTitle>
       <DocsDescription className="mb-0">{page.description}</DocsDescription>

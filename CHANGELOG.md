@@ -18,6 +18,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `useSeries` takes `stack` and hands back `stacks`, the keys of every lane;
   `barCorners` takes the `base` a bar starts at.
 
+### Changed
+
+- The project is **chart3d/cn** now (ADR-0017). The npm package is
+  `chart3dcn` - `npm install chart3dcn`, `@source
+  "../node_modules/chart3dcn/dist"` - and the registry installs as
+  `npx shadcn add niekes/chart3dcn/<item>`; the old `niekes/charts-3d/<item>`
+  addresses still resolve through GitHub's redirect. The components, items,
+  tokens and slots keep their names.
+- **Breaking:** the docs moved to https://chart3dcn.niekes.com and the
+  namespace with them, to
+  `"@chart3dcn": "https://chart3dcn.niekes.com/r/{name}.json"`: the
+  `niekes.github.io/charts-3d` pages and a `components.json` that maps
+  `@charts-3d` there stop working.
+
+### Deprecated
+
+- `@niekes/charts-3d`: install `chart3dcn`, the same package under its new
+  name.
+
 ## [1.1.0] - 2026-11-24
 
 ### Added

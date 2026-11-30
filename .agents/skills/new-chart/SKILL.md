@@ -1,6 +1,6 @@
 ---
 name: new-chart
-description: Load when adding a new 3D chart to the charts-3d registry ("make chart X", "new chart for ...", "add a <name> chart"). Walks the whole template end to end: registry file, registry.json, index.ts, tests, the five docs demos (base, update, enter, renderers, many), the mdx page, and the gates.
+description: Load when adding a new 3D chart to the chart3d/cn registry ("make chart X", "new chart for ...", "add a <name> chart"). Walks the whole template end to end: registry file, registry.json, index.ts, tests, the five docs demos (base, update, enter, renderers, many), the mdx page, and the gates.
 ---
 
 # New chart
@@ -74,7 +74,7 @@ reference. Terms are in `GLOSSARY.md` (mark, scene, renderer, hover, focus).
 
 - `registry.json`: item `<name>-chart-3d`, type `registry:ui`, file
   `registry/new-york/ui/<name>-chart-3d.tsx`, `registryDependencies`:
-  `["niekes/charts-3d/chart-3d"]` only, `categories: ["charts", "3d"]`.
+  `["niekes/chart3dcn/chart-3d"]` only, `categories: ["charts", "3d"]`.
 - `index.ts`: add `export * from "./registry/new-york/ui/<name>-chart-3d"`.
 
 ## 3. Tests: `tests/<name>-chart-3d.test.tsx`

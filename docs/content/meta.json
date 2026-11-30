@@ -1,5 +1,5 @@
 {
-  "title": "charts-3d",
+  "title": "chart3d/cn",
   "description": "3D charts for shadcn/ui, built on d3-3d.",
   "pages": ["(guide)", "components"]
 }

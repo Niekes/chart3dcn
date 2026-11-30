@@ -1,9 +1,9 @@
 name: Release
 
-# A release ships twice from one version: the npm package `@niekes/charts-3d`
+# A release ships twice from one version: the npm package `chart3dcn`
 # and the shadcn registry, installed from the repository.
 #
-# The registry is a tag that `npx shadcn add niekes/charts-3d/<item>#v<version>`
+# The registry is a tag that `npx shadcn add niekes/chart3dcn/<item>#v<version>`
 # can pin. The shadcn CLI does not pass the tag on to the registry
 # dependencies, so the tag sits on a release commit beside `main` that pins
 # the core to it too.
@@ -46,13 +46,13 @@ jobs:
           VERSION=$(node -p "require('./package.json').version")
           # A staged version waits for its approval and may not show on npm
           # yet: its tag, pushed right after the staging, says it is out.
-          if npm view "@niekes/charts-3d@$VERSION" version >/dev/null 2>&1 ||
+          if npm view "chart3dcn@$VERSION" version >/dev/null 2>&1 ||
               git ls-remote --exit-code --tags origin "v$VERSION" >/dev/null; then
               echo "new=false" >> "$GITHUB_OUTPUT"
-              echo "@niekes/charts-3d@$VERSION is already staged or on npm, skipping the publish."
+              echo "chart3dcn@$VERSION is already staged or on npm, skipping the publish."
           else
               echo "new=true" >> "$GITHUB_OUTPUT"
-              echo "Publishing @niekes/charts-3d@$VERSION."
+              echo "Publishing chart3dcn@$VERSION."
           fi
       - name: Read the release notes
         # Before anything is staged: a version without its section in
@@ -82,10 +82,10 @@ jobs:
           # A rerun after the tag went out releases that tag instead of making another.
           if ! git ls-remote --exit-code --tags origin "v$VERSION" >/dev/null; then
               # Pin every dependency on this registry to the release, and check the pin.
-              sed -i "s|\"niekes/charts-3d/\([a-z0-9-]*\)\"|\"niekes/charts-3d/\1#v$VERSION\"|g" registry.json
+              sed -i "s|\"niekes/chart3dcn/\([a-z0-9-]*\)\"|\"niekes/chart3dcn/\1#v$VERSION\"|g" registry.json
               # The docs of the release install the release: every unpinned command is pinned.
               find docs/content docs/routes -name '*.mdx' -o -name '*.tsx' | xargs sed -i -E \
-                "s~(add niekes/charts-3d/[a-z0-9-]+)(\$|[^a-z0-9#-])~\1#v$VERSION\2~g"
+                "s~(add niekes/chart3dcn/[a-z0-9-]+)(\$|[^a-z0-9#-])~\1#v$VERSION\2~g"
               npm run lint:template
               git config user.name "github-actions[bot]"
               git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

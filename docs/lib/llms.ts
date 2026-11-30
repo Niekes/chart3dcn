@@ -26,7 +26,7 @@ const markdownDocs = defineDocs({
 
 export const markdownSource = loader({ source: markdownDocs.toFumadocsSource(), baseUrl: "/docs" })
 
-const site = "https://niekes.github.io/charts-3d"
+const site = "https://chart3dcn.niekes.com"
 
 export const llmsText = llms(markdownSource, {
   renderPage: async (page) => {
@@ -41,7 +41,6 @@ export const llmsText = llms(markdownSource, {
   },
 })
 
-// The pages link from the root of the site, which GitHub Pages serves under /charts-3d.
 export function absolute(markdown: string, suffix = "") {
   return markdown.replace(/(\]\(|href=")\/docs([^)#"]*)/g, `$1${site}/docs$2${suffix}`)
 }

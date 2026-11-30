@@ -197,7 +197,7 @@ describe("the npm package", () => {
   test("require finds the package by its name, as import does: Jest and other tools resolve with it", () => {
     const manifest = JSON.parse(readFileSync("package.json", "utf8"))
     // A project that installed the package: its manifest and its entry under node_modules.
-    const project = realpathSync(mkdtempSync(join(tmpdir(), "charts-3d-")))
+    const project = realpathSync(mkdtempSync(join(tmpdir(), "chart3dcn-")))
     try {
       const installed = join(project, "node_modules", manifest.name)
       mkdirSync(join(installed, "dist"), { recursive: true })

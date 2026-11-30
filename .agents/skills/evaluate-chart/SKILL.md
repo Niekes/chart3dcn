@@ -1,6 +1,6 @@
 ---
 name: evaluate-chart
-description: Load when an existing chart of the charts-3d registry should be checked against the house requirements ("evaluate chart X", "does every chart have ..."). Runs the gates and the requirement checklist and reports pass/fail with evidence; fixes nothing unless explicitly asked.
+description: Load when an existing chart of the chart3d/cn registry should be checked against the house requirements ("evaluate chart X", "does every chart have ..."). Runs the gates and the requirement checklist and reports pass/fail with evidence; fixes nothing unless explicitly asked.
 ---
 
 # Evaluate chart
