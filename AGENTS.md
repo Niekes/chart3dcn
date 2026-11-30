@@ -499,6 +499,8 @@ at the end of the file and cover it with a test in `tests/chart-3d.test.tsx`.
 
 ## Agent skills
 
+Skills are not vendored here. They live in the home repo (`~/Developer/home/skills`, linked globally as `~/.agents/skills` and `~/.claude/skills`). This repo's skills: `charts-3d-new-chart`, `charts-3d-evaluate-chart`.
+
 ### Issue tracker
 
 Issues live in GitHub Issues of Niekes/chart3dcn, through the `gh` CLI. See `docs/agents/issue-tracker.md`.

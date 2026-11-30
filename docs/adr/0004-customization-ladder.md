@@ -36,7 +36,7 @@ tooltip may follow when a real need shows); everything fixed (rejected: npm
 users cannot edit their copy).
 
 Consequences: a new visible part carries a `data-slot`, and the slot table on
-the theming page grows with it - `evaluate-chart` checks both. The props are
+the theming page grows with it - `charts-3d-evaluate-chart` checks both. The props are
 semver, as AGENTS.md records. The `shortcuts` button corner, the `help` icon,
 a tooltip value formatter and cursor custom properties are the next rungs to
 climb, in that order, when asked.
